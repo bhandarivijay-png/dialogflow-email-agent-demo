@@ -61,8 +61,8 @@ export BUCKET_NAME=new-storage-bucket-name
 cd dialogflow-email-agent-demo
 unzip bc3_annotated_email_data.zip
 sed "s/your-storage-bucket/$BUCKET_NAME/g" ./bc3_annotated_email_data/text_extraction_template.csv > ./bc3_annotated_email_data/text_extraction.csv
-gsutil mb gs://$BUCKET_NAME
-gsutil -m cp -r bc3_annotated_email_data gs://$BUCKET_NAME/bc3_annotated_email_data
+gcloud storage buckets create gs://$BUCKET_NAME
+gcloud storage cp --recursive bc3_annotated_email_data gs://$BUCKET_NAME/bc3_annotated_email_data
 ```
 
 2. Navigate to *Natural Language > AutoML Entity Extraction > Get Started* using the Cloud Console navigation menu.
@@ -90,8 +90,8 @@ export BUCKET_NAME=new-storage-bucket-name
 cd dialogflow-email-agent-demo
 unzip stackoverflow_train_data.zip
 sed "s/your-storage-bucket/$BUCKET_NAME/g" ./stackoverflow_train_data/text_classification_template.csv > ./stackoverflow_train_data/text_classification.csv
-gsutil mb -l us-central1 gs://$BUCKET_NAME
-gsutil -m cp -r stackoverflow_train_data gs://$BUCKET_NAME/stackoverflow_train_data
+gcloud storage buckets create --location=us-central1 gs://$BUCKET_NAME
+gcloud storage cp --recursive stackoverflow_train_data gs://$BUCKET_NAME/stackoverflow_train_data
 ```
 
 2. Navigate to *Natural Language > AutoML Text & Document Classification* using the Cloud Console navigation menu. Create a new dataset for Multi-label Classification and give it a name like *stackoverflow_topic_classifier*.
@@ -242,8 +242,8 @@ When our AutoML model discovers relevant GCP products within the incoming email,
 export BUCKET_NAME=new-storage-bucket-name
 cd edialogflow-email-agent-demo
 unzip datastore-knowledgebase.zip
-gsutil mb -l us-central1 gs://$BUCKET_NAME
-gsutil -m cp -r datastore-knowledgebase gs://$BUCKET_NAME/datastore-knowledgebase
+gcloud storage buckets create --location=us-central1 gs://$BUCKET_NAME
+gcloud storage cp --recursive datastore-knowledgebase gs://$BUCKET_NAME/datastore-knowledgebase
 ```
 
 2. Next, navigate to Datastore from the console navigation menu. Use the Import/Exprot pane to import the knowledgebase data that you uploaded to Cloud Storage in the prior step. Specify **knowledgeBase** as the Datastore Kind when performing this import. See the screenshot below.
